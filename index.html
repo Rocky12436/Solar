@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suryamudra Solar – Maharashtra's Trusted Solar Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sun:#F5A623;--sun2:#FFD06B;--sun-bg:#FFF8EC;--sun-dark:#B87A0A;
+  --navy:#0B2444;--navy2:#163A6A;--navy3:#1E4D8C;
+  --green:#1B7A4A;--green-bg:#E8F7EE;
+  --white:#fff;--off:#F9F7F4;--gray:#F0EDE8;
+  --text:#1A1A1A;--muted:#6B6B6B;--light:#9CA3AF;
+  --border:rgba(0,0,0,0.09);--border2:rgba(0,0,0,0.05);
+  --r:14px;--r2:10px;--r3:999px;
+  --sh:0 2px 16px rgba(0,0,0,0.08);--sh2:0 8px 32px rgba(0,0,0,0.12);
+  --max:1200px;--pad:clamp(1rem,4vw,2rem);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--off);color:var(--text);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none}
+
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--sun-dark);background:var(--sun-bg);padding:4px 12px;border-radius:var(--r3);margin-bottom:0.75rem}
+.tag.light{color:var(--sun2);background:rgba(245,166,35,0.15)}
+.tag.green-tag{color:var(--green);background:var(--green-bg)}
+h2.section-title{font-family:'Libre Baskerville',serif;font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:0.75rem;letter-spacing:-0.3px}
+h2.section-title.white{color:#fff}
+.section-sub{color:var(--muted);font-size:0.95rem;line-height:1.75;max-width:580px;margin-top:0.5rem}
+.section-sub.white{color:rgba(255,255,255,0.7)}
+.section-head{margin-bottom:2.5rem}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--r3);font-family:'Sora',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all 0.2s;border:none;text-decoration:none;white-space:nowrap;letter-spacing:0.3px}
+.btn-sun{background:var(--sun);color:var(--navy);padding:0.75rem 1.6rem}
+.btn-sun:hover{background:#E8960F;box-shadow:0 6px 20px rgba(245,166,35,0.4);transform:translateY(-2px)}
+.btn-lg{padding:0.9rem 2rem;font-size:1rem}
+.btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.4);padding:0.75rem 1.6rem}
+.btn-outline-white:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7)}
+.btn-navy{background:var(--navy);color:#fff;padding:0.75rem 1.6rem}
+.btn-navy:hover{background:var(--navy2);box-shadow:var(--sh);transform:translateY(-2px)}
+.btn-ghost-sun{background:transparent;color:var(--sun-dark);border:1.5px solid var(--sun);padding:0.75rem 1.6rem}
+.btn-ghost-sun:hover{background:var(--sun-bg)}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:999;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:68px;transition:box-shadow 0.2s}
+.nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--sun);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px var(--sun-bg);flex-shrink:0;animation:logopulse 3s ease-in-out infinite}
+@keyframes logopulse{0%,100%{box-shadow:0 0 0 5px var(--sun-bg)}50%{box-shadow:0 0 0 9px var(--sun-bg)}}
+.logo-text{font-family:'Libre Baskerville',serif;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.1}
+.logo-text span{color:var(--sun-dark)}
+.logo-sub{font-size:0.62rem;font-weight:500;color:var(--muted);letter-spacing:0.04em}
+.nav-links{display:none;align-items:center;gap:0.15rem}
+.nav-links a{font-size:0.84rem;font-weight:500;color:var(--muted);padding:0.45rem 0.75rem;border-radius:8px;transition:all 0.15s}
+.nav-links a:hover{color:var(--navy);background:var(--gray)}
+.nav-right{display:flex;align-items:center;gap:0.75rem}
+.nav-phone{display:none;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;color:var(--navy);background:var(--gray);padding:0.4rem 1rem;border-radius:var(--r3)}
+.hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:8px;border:none;background:transparent}
+.hamburger span{width:22px;height:2px;background:var(--navy);border-radius:2px;transition:all 0.3s;display:block}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+#mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);z-index:998;padding:1.5rem var(--pad);overflow-y:auto;flex-direction:column;gap:0.25rem}
+#mobile-menu.open{display:flex}
+#mobile-menu a.mlink{font-size:1.05rem;font-weight:500;color:var(--navy);padding:0.9rem 1rem;border-radius:var(--r2);border-bottom:1px solid var(--border2);display:block}
+#mobile-menu a.mlink:hover{background:var(--gray)}
+.m-cta{margin-top:1.25rem;display:flex;flex-direction:column;gap:0.75rem}
+@media(min-width:768px){.nav-links{display:flex}.nav-phone{display:flex}.hamburger{display:none}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#1C4F9A 100%);position:relative;overflow:hidden}
+.hglow{position:absolute;border-radius:50%;pointer-events:none}
+.hglow.g1{width:520px;height:520px;top:-130px;right:-90px;background:radial-gradient(circle,rgba(245,166,35,0.22) 0%,transparent 65%)}
+.hglow.g2{width:360px;height:360px;bottom:-90px;left:-70px;background:radial-gradient(circle,rgba(30,77,140,0.55) 0%,transparent 70%)}
+.hero-inner{display:grid;grid-template-columns:1fr;gap:3rem;padding:5rem var(--pad) 4.5rem;position:relative;z-index:1;max-width:var(--max);margin:0 auto;align-items:center}
+.hero-content .tag{margin-bottom:1.25rem}
+.hero-content h1{font-family:'Libre Baskerville',serif;font-size:clamp(2rem,5vw,3.3rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.25rem;letter-spacing:-0.5px}
+.hero-content h1 em{color:var(--sun);font-style:normal}
+.hero-content p{color:rgba(255,255,255,0.8);font-size:1.05rem;line-height:1.8;margin-bottom:2rem;max-width:520px}
+.hero-btns{display:flex;gap:0.875rem;flex-wrap:wrap}
+.hero-trust{display:flex;align-items:center;gap:1.5rem;margin-top:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.7);font-size:0.8rem;font-weight:500}
+.tdot{width:6px;height:6px;border-radius:50%;background:var(--sun);flex-shrink:0}
+.hero-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:2rem;backdrop-filter:blur(10px)}
+.hc-label{color:rgba(255,255,255,0.6);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1.25rem}
+.hstat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hstat{background:rgba(255,255,255,0.08);border-radius:12px;padding:1rem}
+.hstat-n{font-family:'Libre Baskerville',serif;font-size:1.6rem;font-weight:700;color:var(--sun);line-height:1}
+.hstat-l{font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:4px;font-weight:500}
+.hdiv{border:none;border-top:1px solid rgba(255,255,255,0.1);margin:1.25rem 0}
+.cert-badges{display:flex;gap:0.75rem;flex-wrap:wrap}
+.cbadge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:6px 12px;color:rgba(255,255,255,0.8);font-size:0.72rem;font-weight:600}
+@media(min-width:900px){.hero-inner{grid-template-columns:1fr 420px;gap:4rem;padding:6rem var(--pad) 5rem}}
+
+/* TRUST BAR */
+.trust-bar{background:#fff;border-bottom:1px solid var(--border);padding:1.5rem var(--pad)}
+.tb-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tb-item{display:flex;align-items:center;gap:0.875rem;padding:0.875rem 1rem;background:var(--off);border-radius:var(--r2);border:1px solid var(--border2)}
+.tb-icon{width:42px;height:42px;border-radius:10px;background:var(--sun-bg);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.tb-num{font-family:'Libre Baskerville',serif;font-size:1.3rem;font-weight:700;color:var(--navy);line-height:1}
+.tb-num em{color:var(--sun-dark);font-style:normal}
+.tb-lbl{font-size:0.72rem;color:var(--muted);font-weight:500;margin-top:2px}
+@media(min-width:600px){.tb-inner{grid-template-columns:repeat(4,1fr)}}
+
+/* SERVICES */
+#services{padding:5rem var(--pad);background:var(--off)}
+#services .container{max-width:var(--max);margin:0 auto}
+.svc-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.svc-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;display:flex;gap:1.25rem;align-items:flex-start;transition:all 0.25s;cursor:default}
+.svc-card:hover{box-shadow:var(--sh2);transform:translateY(-4px);border-color:rgba(245,166,35,0.3)}
+.svc-ico{width:52px;height:52px;border-radius:14px;background:var(--sun-bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem;transition:all 0.2s}
+.svc-card:hover .svc-ico{background:var(--sun);transform:scale(1.1)}
+.svc-card h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:0.4rem}
+.svc-card p{font-size:0.85rem;color:var(--muted);line-height:1.65}
+.svc-more{display:inline-flex;align-items:center;gap:4px;color:var(--sun-dark);font-size:0.8rem;font-weight:600;margin-top:0.75rem;transition:gap 0.15s}
+.svc-card:hover .svc-more{gap:8px}
+@media(min-width:640px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* SCHEMES */
+#schemes{padding:5rem var(--pad);background:var(--navy)}
+#schemes .container{max-width:var(--max);margin:0 auto}
+.schemes-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.sc-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);padding:1.75rem;transition:all 0.25s;position:relative;overflow:hidden}
+.sc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sun),var(--sun2));opacity:0;transition:opacity 0.2s}
+.sc-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2)}
+.sc-card:hover::before{opacity:1}
+.sc-gov{display:inline-block;font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--navy);background:var(--sun);padding:3px 10px;border-radius:var(--r3);margin-bottom:1rem}
+.sc-card h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:0.5rem;line-height:1.3}
+.sc-card p{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.65}
+.sc-benefit{display:flex;align-items:flex-start;gap:8px;margin-top:1.25rem;padding:0.75rem;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);border-radius:10px}
+.sc-benefit span{color:var(--sun);font-size:0.82rem;font-weight:600;line-height:1.5}
+@media(min-width:768px){.schemes-grid{grid-template-columns:1fr 1fr}}
+
+/* CALCULATOR */
+#calculator{padding:5rem var(--pad);background:#fff}
+#calculator .container{max-width:var(--max);margin:0 auto}
+.calc-layout{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start}
+.calc-feats{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.calc-feat{display:flex;align-items:flex-start;gap:0.875rem}
+.cf-ico{width:38px;height:38px;border-radius:10px;background:var(--sun-bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.cf-txt h4{font-size:0.875rem;font-weight:700;color:var(--navy)}
+.cf-txt p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+.calc-wrap{background:var(--off);border:1px solid var(--border);border-radius:20px;padding:2rem;box-shadow:var(--sh)}
+.calc-wrap-title{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.frow{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1rem}
+.fgrp label{display:block;font-size:0.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem}
+.fgrp input,.fgrp select{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--r2);font-family:'Sora',sans-serif;font-size:0.9rem;color:var(--text);background:#fff;outline:none;appearance:none;transition:border-color 0.15s,box-shadow 0.15s}
+.fgrp input:focus,.fgrp select:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,166,35,0.15)}
+.fgrp input::placeholder{color:var(--light)}
+.calc-btn-full{width:100%;padding:1rem;font-size:1rem;border-radius:var(--r2);margin-top:0.5rem;justify-content:center}
+.result-box{background:var(--navy);border-radius:var(--r2);padding:1.5rem;margin-top:1.25rem;display:none;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-box.show{display:block}
+.res-top{text-align:center;padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.1)}
+.res-sm-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:4px}
+.res-big{font-family:'Libre Baskerville',serif;font-size:2.2rem;font-weight:700;color:var(--sun);line-height:1}
+.res-note{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:4px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem}
+.ri{background:rgba(255,255,255,0.07);border-radius:10px;padding:0.875rem;text-align:center}
+.ri-lbl{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:rgba(255,255,255,0.45);margin-bottom:4px}
+.ri-val{font-size:1rem;font-weight:700;color:#fff}
+@media(min-width:640px){.frow{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.calc-layout{grid-template-columns:1fr 1fr}}
+
+/* WHY US */
+#why{padding:5rem var(--pad);background:var(--off)}
+#why .container{max-width:var(--max);margin:0 auto}
+.why-layout{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+.why-vis-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.wvc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;text-align:center;transition:all 0.2s}
+.wvc:hover{box-shadow:var(--sh);transform:translateY(-3px)}
+.wvc-ico{font-size:2rem;margin-bottom:0.75rem}
+.wvc h4{font-size:0.875rem;font-weight:700;color:var(--navy);margin-bottom:0.25rem}
+.wvc p{font-size:0.78rem;color:var(--muted);line-height:1.55}
+.why-pts{display:flex;flex-direction:column;gap:1.25rem}
+.wpt{display:flex;gap:1rem;align-items:flex-start}
+.wpt-num{width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--navy);font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wpt-text h4{font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.wpt-text p{font-size:0.85rem;color:var(--muted);line-height:1.6}
+@media(min-width:900px){.why-layout{grid-template-columns:1fr 1fr}}
+
+/* PROCESS */
+#process{padding:5rem var(--pad);background:#fff}
+#process .container{max-width:var(--max);margin:0 auto}
+.proc-layout{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start}
+.proc-steps{display:flex;flex-direction:column}
+.proc-step{display:flex;gap:1.25rem;padding-bottom:2rem;position:relative}
+.proc-step:not(:last-child)::after{content:'';position:absolute;left:18px;top:44px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--sun-bg),transparent)}
+.proc-n{width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--navy);font-weight:800;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 0 4px var(--sun-bg)}
+.proc-step h4{font-size:0.97rem;font-weight:700;color:var(--navy);margin-bottom:0.35rem}
+.proc-step p{font-size:0.855rem;color:var(--muted);line-height:1.65}
+.proc-ptag{display:inline-block;font-size:0.68rem;font-weight:700;background:var(--green-bg);color:var(--green);padding:3px 10px;border-radius:var(--r3);margin-top:0.6rem}
+.proc-cta-box{background:var(--navy);border-radius:20px;padding:2rem}
+.proc-cta-box h3{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.75rem;line-height:1.3}
+.proc-cta-box p{color:rgba(255,255,255,0.65);font-size:0.9rem;line-height:1.65;margin-bottom:1.5rem}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem}
+.checklist li{display:flex;align-items:center;gap:8px;font-size:0.85rem;color:rgba(255,255,255,0.8)}
+.ck-dot{width:18px;height:18px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.6rem;color:var(--navy);font-weight:900}
+@media(min-width:900px){.proc-layout{grid-template-columns:1fr 400px}}
+
+/* TESTIMONIALS */
+#testimonials{padding:5rem var(--pad);background:var(--green-bg)}
+#testimonials .container{max-width:var(--max);margin:0 auto}
+.testi-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.testi-card{background:#fff;border-radius:var(--r);padding:1.75rem;border:1px solid rgba(27,122,74,0.12);transition:all 0.2s}
+.testi-card:hover{box-shadow:var(--sh2);transform:translateY(-3px)}
+.t-stars{color:var(--sun);font-size:0.9rem;letter-spacing:2px;margin-bottom:0.875rem}
+.t-quote{font-size:0.9rem;color:var(--text);line-height:1.75;font-style:italic;margin-bottom:1.25rem;padding-left:1rem;border-left:3px solid var(--sun)}
+.t-author{display:flex;align-items:center;gap:0.875rem}
+.t-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:0.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-name{font-weight:700;font-size:0.9rem;color:var(--navy)}
+.t-loc{font-size:0.75rem;color:var(--muted)}
+.t-saving{display:inline-block;background:var(--green-bg);color:var(--green);font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:var(--r3);margin-top:0.35rem}
+@media(min-width:640px){.testi-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* CONTACT */
+#contact{padding:5rem var(--pad);background:var(--navy)}
+#contact .container{max-width:var(--max);margin:0 auto}
+.contact-layout{display:grid;grid-template-columns:1fr;gap:3rem;align-items:start}
+.info-cards{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.info-card{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r2);padding:1.25rem;transition:background 0.2s}
+.info-card:hover{background:rgba(255,255,255,0.1)}
+.info-ico{width:42px;height:42px;border-radius:10px;background:rgba(245,166,35,0.15);border:1px solid rgba(245,166,35,0.25);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.info-card h4{font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:3px}
+.info-card p,.info-card a{font-size:0.9rem;color:#fff;line-height:1.5}
+.info-card a{color:var(--sun)}
+.form-panel{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.fp-title{font-size:1.15rem;font-weight:700;color:var(--navy);margin-bottom:0.25rem}
+.fp-sub{font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem}
+.fp-row{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:1rem}
+.fp-grp label{display:block;font-size:0.75rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem}
+.fp-grp input,.fp-grp select,.fp-grp textarea{width:100%;padding:0.8rem 1rem;border:1.5px solid var(--border);border-radius:var(--r2);font-family:'Sora',sans-serif;font-size:0.9rem;color:var(--text);background:#fff;outline:none;transition:border-color 0.15s,box-shadow 0.15s;appearance:none}
+.fp-grp input:focus,.fp-grp select:focus,.fp-grp textarea:focus{border-color:var(--sun);box-shadow:0 0 0 3px rgba(245,166,35,0.15)}
+.fp-grp textarea{resize:vertical;min-height:90px}
+.fp-grp input::placeholder,.fp-grp textarea::placeholder{color:var(--light);font-size:0.875rem}
+.fp-submit{width:100%;padding:1rem;font-size:1rem;border-radius:var(--r2);margin-top:0.5rem;justify-content:center}
+.fp-disc{font-size:0.72rem;color:var(--muted);text-align:center;margin-top:0.75rem;line-height:1.5}
+@media(min-width:640px){.fp-row{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.contact-layout{grid-template-columns:1fr 1fr}}
+
+/* FOOTER */
+footer{background:#061829;padding:3rem var(--pad) 1.5rem;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-inner{max-width:var(--max);margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1fr;gap:2.5rem;margin-bottom:2.5rem}
+.footer-brand p{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.65;margin-top:0.75rem;max-width:280px}
+.fl-col h4{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.5);margin-bottom:1rem}
+.fl-col a{display:block;font-size:0.85rem;color:rgba(255,255,255,0.55);padding:0.3rem 0;transition:color 0.15s}
+.fl-col a:hover{color:var(--sun)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;align-items:center;text-align:center}
+.footer-bottom p{font-size:0.78rem;color:rgba(255,255,255,0.35)}
+.f-badges{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center}
+.fbadge{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:4px 10px;font-size:0.68rem;color:rgba(255,255,255,0.4);font-weight:600}
+@media(min-width:768px){.footer-top{grid-template-columns:1.5fr 1fr 1fr 1fr}.footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}}
+
+/* WHATSAPP FAB */
+.wa-fab{position:fixed;bottom:1.5rem;right:1.5rem;z-index:900;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.45);transition:transform 0.2s,box-shadow 0.2s}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.55)}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+.wa-tip{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:#fff;color:var(--navy);font-size:0.78rem;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap;box-shadow:var(--sh);opacity:0;transition:opacity 0.2s;pointer-events:none}
+.wa-fab:hover .wa-tip{opacity:1}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* TOAST */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:0.875rem 1.5rem;border-radius:var(--r3);font-size:0.9rem;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.2);transition:transform 0.35s ease;z-index:9999;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* MOBILE OPTIMIZATIONS */
+@media(max-width:600px){
+  #navbar{height:auto;padding:0.75rem var(--pad);min-height:60px;}
+  .nav-inner{height:auto;flex-wrap:wrap;gap:1rem;}
+  .nav-links{display:none;}
+  .nav-phone{display:none;}
+  .hamburger{display:flex;}
+  #mobile-menu.open{display:flex;}
+  
+  .hero-inner{grid-template-columns:1fr;padding:2.5rem var(--pad) 2rem;}
+  .hero h1{font-size:1.6rem;line-height:1.15;}
+  .hero-content p{font-size:0.9rem;line-height:1.65;}
+  .hero-btns{flex-direction:column;}
+  .btn{width:100%;}
+  .hero-card{width:100%;}
+  .hstat-grid{grid-template-columns:1fr;}
+  
+  .tb-inner{grid-template-columns:1fr;}
+  .tb-item{gap:0.5rem;}
+  
+  section{padding:3rem var(--pad);}
+  .section-head{margin-bottom:1.5rem;}
+  
+  .svc-card{flex-direction:column;align-items:center;text-align:center;}
+  .svc-card p{font-size:0.8rem;}
+  
+  .calc-layout{gap:1.5rem;}
+  .calc-wrap{padding:1.25rem;}
+  
+  .contact-layout{gap:1.5rem;}
+  .form-panel{padding:1.25rem;}
+  .fp-row{grid-template-columns:1fr;}
+  
+  .proc-layout{gap:1.5rem;}
+  .proc-cta-box{padding:1.25rem;}
+  
+  .footer-top{grid-template-columns:1fr;gap:1.5rem;}
+  
+  .wa-fab{width:52px;height:52px;bottom:1rem;right:1rem;}
+  .wa-fab svg{width:26px;height:26px;}
+}
+
+@media(max-width:480px){
+  :root{--pad:0.625rem;}
+  
+  #navbar .logo-text{font-size:0.95rem;}
+  #navbar .logo-sub{font-size:0.6rem;}
+  
+  .hero-inner{padding:1.5rem var(--pad) 1.25rem;}
+  .hero-content .tag{font-size:0.65rem;padding:3px 8px;}
+  .hero h1{font-size:1.35rem;}
+  .hero-content p{font-size:0.8rem;}
+  
+  .hglow.g1{width:280px;height:280px;top:-80px;right:-100px;}
+  .hglow.g2{width:200px;height:200px;bottom:-60px;left:-80px;}
+  
+  .hero-trust{flex-direction:column;gap:0.75rem;}
+  .trust-item{font-size:0.7rem;}
+  
+  .tb-item{padding:0.6rem 0.75rem;}
+  .tb-num{font-size:1.1rem;}
+  
+  section{padding:2.5rem 0.625rem;}
+  h2.section-title{font-size:1.2rem;}
+  .section-sub{font-size:0.85rem;}
+  
+  .calc-wrap-title{font-size:0.9rem;}
+  .frow input,.frow textarea{font-size:0.85rem;padding:0.6rem 0.75rem;}
+  
+  .info-cards{margin-top:1rem;}
+  .info-card{padding:0.9rem;}
+  .info-ico{width:36px;height:36px;}
+  
+  .wa-fab{width:48px;height:48px;bottom:0.75rem;right:0.75rem;}
+}
+
+@media(max-width:380px){
+  :root{--pad:0.5rem;}
+  
+  .logo-text{font-size:0.85rem !important;}
+  .logo-sub{font-size:0.55rem !important;}
+  
+  .hero-inner{padding:1rem var(--pad);}
+  .hero h1{font-size:1.15rem;}
+  .hero-content p{font-size:0.75rem;}
+  
+  h2.section-title{font-size:1.05rem;}
+  .section-sub{font-size:0.8rem;}
+  
+  footer{padding:1.5rem var(--pad) 0.8rem;}
+  .footer-bottom{gap:0.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="5" fill="#0B2444"/>
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#0B2444" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">Surya<span>mudra</span> Solar</div>
+        <div class="logo-sub">MNRE Certified · Maharashtra</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#schemes">Schemes</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#process">Process</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="tel:+919999999999" class="nav-phone">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.07 2.82 2 2 0 012 .63h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.43A16 16 0 0015.57 17.9l1.16-1.16a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 99999 99999
+      </a>
+      <a href="#contact" class="btn btn-sun">Free Quote</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#services" class="mlink" onclick="closeMenu()">🔆 Our Services</a>
+  <a href="#schemes" class="mlink" onclick="closeMenu()">🏛️ Government Schemes</a>
+  <a href="#calculator" class="mlink" onclick="closeMenu()">🧮 Subsidy Calculator</a>
+  <a href="#process" class="mlink" onclick="closeMenu()">📋 How It Works</a>
+  <a href="#testimonials" class="mlink" onclick="closeMenu()">⭐ Customer Reviews</a>
+  <a href="#contact" class="mlink" onclick="closeMenu()">📞 Contact Us</a>
+  <div class="m-cta">
+    <a href="tel:+919999999999" class="btn btn-navy btn-lg" style="justify-content:center;width:100%">📞 Call: +91 99999 99999</a>
+    <a href="https://wa.me/919999999999" class="btn btn-sun btn-lg" style="justify-content:center;width:100%" target="_blank">💬 WhatsApp Us</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hglow g1"></div>
+  <div class="hglow g2"></div>
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="tag light">☀️ Solar That Saves Money</div>
+      <h1>Save Up to <em>₹78,000</em> with Free Government Subsidy</h1>
+      <p>Complete solar installation with government subsidy handled by us. No paperwork. No stress.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn btn-sun btn-lg">Check My Savings</a>
+        <a href="#contact" class="btn btn-outline-white btn-lg">Free Quote</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="tdot"></div> Free Site Survey</div>
+        <div class="trust-item"><div class="tdot"></div> 25 Yr Warranty</div>
+        <div class="trust-item"><div class="tdot"></div> 2–3 Day Install</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hc-label">Our Track Record</div>
+      <div class="hstat-grid">
+        <div class="hstat"><div class="hstat-n">5,000+</div><div class="hstat-l">Families Served</div></div>
+        <div class="hstat"><div class="hstat-n">95%</div><div class="hstat-l">Bill Savings</div></div>
+        <div class="hstat"><div class="hstat-n">₹78K</div><div class="hstat-l">Avg Subsidy</div></div>
+        <div class="hstat"><div class="hstat-n">4.9★</div><div class="hstat-l">Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="tb-inner">
+    <div class="tb-item"><div class="tb-icon">🏠</div><div><div class="tb-num">5,000<em>+</em></div><div class="tb-lbl">Families</div></div></div>
+    <div class="tb-item"><div class="tb-icon">💰</div><div><div class="tb-num">₹78<em>K</em></div><div class="tb-lbl">Subsidy</div></div></div>
+    <div class="tb-item"><div class="tb-icon">⚡</div><div><div class="tb-num">25<em>yr</em></div><div class="tb-lbl">Warranty</div></div></div>
+    <div class="tb-item"><div class="tb-icon">⏱️</div><div><div class="tb-num">2–3</div><div class="tb-lbl">Days</div></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">Our Services</div>
+      <h2 class="section-title">Complete Solar Solutions for Every Need</h2>
+      <p class="section-sub">From a single home to large industries — design, installation, subsidies, and maintenance under one roof.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal"><div class="svc-ico">🏠</div><div><h3>Home Solar</h3><p>1–10 kW systems. Save 80–95% on bills.</p></div></div>
+      <div class="svc-card reveal"><div class="svc-ico">🏭</div><div><h3>Business Solar</h3><p>Industrial & commercial setups with net metering.</p></div></div>
+      <div class="svc-card reveal"><div class="svc-ico">🌾</div><div><h3>Farm Pumps</h3><p>PM-KUSUM solar pumps with 90% subsidy.</p></div></div>
+      <div class="svc-card reveal"><div class="svc-ico">🔋</div><div><h3>Battery Backup</h3><p>24/7 power even after sunset.</p></div></div>
+      <div class="svc-card reveal"><div class="svc-ico">📋</div><div><h3>All Paperwork</h3><p>We handle government & DISCOM approvals.</p></div></div>
+      <div class="svc-card reveal"><div class="svc-ico">🔧</div><div><h3>Support & Service</h3><p>25-year warranty & lifetime support.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEMES -->
+<section id="schemes">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag light">Government Schemes</div>
+      <h2 class="section-title white">Get ₹78,000 Free Subsidy</h2>
+      <p class="section-sub white">We handle all paperwork. You get the money.</p>
+    </div>
+    <div class="schemes-grid">
+      <div class="sc-card reveal">
+        <div class="sc-gov">Home Solar</div>
+        <h3>PM Surya Ghar Yojana</h3>
+        <div class="sc-benefit"><span>✓ Up to ₹78,000 subsidy for 3 kW</span></div>
+        <div class="sc-benefit"><span>✓ Credited to your bank account</span></div>
+      </div>
+      <div class="sc-card reveal">
+        <div class="sc-gov">Farm Pumps</div>
+        <h3>PM-KUSUM Yojana</h3>
+        <div class="sc-benefit"><span>✓ 90% subsidy on solar pump</span></div>
+        <div class="sc-benefit"><span>✓ Free irrigation year-round</span></div>
+      </div>
+      <div class="sc-card reveal">
+        <div class="sc-gov">State Benefit</div>
+        <h3>MEDA Scheme</h3>
+        <div class="sc-benefit"><span>✓ Additional state subsidy</span></div>
+        <div class="sc-benefit"><span>✓ 4% solar loans available</span></div>
+      </div>
+      <div class="sc-card reveal">
+        <div class="sc-gov">Business</div>
+        <h3>MSME Benefit</h3>
+        <div class="sc-benefit"><span>✓ 40% tax benefit</span></div>
+        <div class="sc-benefit"><span>✓ Capital subsidy eligible</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="container">
+    <div class="calc-layout">
+      <div class="reveal">
+        <div class="tag">Savings Calculator</div>
+        <h2 class="section-title">How Much Will You Save?</h2>
+        <p class="section-sub">Enter your details and get an instant estimate of your government subsidy, yearly savings, and payback period — completely free.</p>
+        <div class="calc-feats">
+          <div class="calc-feat"><div class="cf-ico">💡</div><div class="cf-txt"><h4>Accurate Maharashtra Estimates</h4><p>Based on actual MSEDCL electricity rates and current MNRE subsidy slabs.</p></div></div>
+          <div class="calc-feat"><div class="cf-ico">📊</div><div class="cf-txt"><h4>25-Year Lifetime Projection</h4><p>See your total savings over the full lifespan of your solar system.</p></div></div>
+          <div class="calc-feat"><div class="cf-ico">🎯</div><div class="cf-txt"><h4>Category-Specific Results</h4><p>Different subsidy slabs for homes, farmers, and businesses — precise for you.</p></div></div>
+        </div>
+      </div>
+      <div class="calc-wrap reveal">
+        <div class="calc-wrap-title">⚡ Instant Subsidy & Savings Calculator</div>
+        <div class="frow">
+          <div class="fgrp"><label>Monthly Electricity Bill (₹)</label><input type="number" id="bill" placeholder="e.g. 3,000" min="0"></div>
+          <div class="fgrp"><label>System Capacity</label>
+            <select id="capacity">
+              <option value="">Select kW</option>
+              <option value="1">1 kW</option><option value="2">2 kW</option>
+              <option value="3">3 kW</option><option value="5">5 kW</option>
+              <option value="10">10 kW</option><option value="20">20 kW+</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="fgrp"><label>Property Type</label>
+            <select id="ptype">
+              <option value="">Select type</option>
+              <option value="residential">Residential (Home)</option>
+              <option value="commercial">Commercial / Industrial</option>
+              <option value="agricultural">Agricultural (Farm)</option>
+            </select>
+          </div>
+          <div class="fgrp"><label>District</label>
+            <select id="district">
+              <option value="">Select district</option>
+              <option>Kolhapur</option><option>Sangli</option><option>Satara</option>
+              <option>Pune</option><option>Solapur</option><option>Nashik</option>
+              <option>Aurangabad</option><option>Other Maharashtra</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-sun calc-btn-full" onclick="calculate()">🧮 Calculate My Savings →</button>
+        <div class="result-box" id="result-box">
+          <div class="res-top">
+            <div class="res-sm-label">Estimated Government Subsidy</div>
+            <div class="res-big" id="res-subsidy">₹0</div>
+            <div class="res-note">Credited directly to your Aadhaar-linked bank account</div>
+          </div>
+          <div class="res-grid">
+            <div class="ri"><div class="ri-lbl">Yearly Savings</div><div class="ri-val" id="res-yearly">₹0</div></div>
+            <div class="ri"><div class="ri-lbl">Net System Cost</div><div class="ri-val" id="res-cost">₹0</div></div>
+            <div class="ri"><div class="ri-lbl">Payback Period</div><div class="ri-val" id="res-payback">— yrs</div></div>
+            <div class="ri"><div class="ri-lbl">25-Year Savings</div><div class="ri-val" id="res-long">₹0</div></div>
+          </div>
+          <div style="margin-top:1.25rem">
+            <a href="#contact" class="btn btn-sun" style="width:100%;justify-content:center;padding:0.9rem">Get Exact Quote for My Property →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-vis-grid reveal">
+        <div class="wvc"><div class="wvc-ico">🏆</div><h4>MNRE Certified</h4><p>Ministry empanelled EPC installer — guaranteed quality</p></div>
+        <div class="wvc"><div class="wvc-ico">⚡</div><h4>2–3 Day Install</h4><p>Fast, clean install by certified technicians</p></div>
+        <div class="wvc"><div class="wvc-ico">💳</div><h4>0% Down Payment</h4><p>Solar loans via SBI & Bank of Maharashtra</p></div>
+        <div class="wvc"><div class="wvc-ico">📱</div><h4>Live Monitoring App</h4><p>Track generation & savings in real time</p></div>
+        <div class="wvc"><div class="wvc-ico">🔍</div><h4>Free Site Survey</h4><p>Expert home visit — no commitment needed</p></div>
+        <div class="wvc"><div class="wvc-ico">🛡️</div><h4>25-Year Warranty</h4><p>BIS-certified Tier 1 panels, full guarantee</p></div>
+      </div>
+      <div class="reveal">
+        <div class="tag">Why Choose Us</div>
+        <h2 class="section-title">5,000+ Happy Customers in Maharashtra</h2>
+        <p class="section-sub" style="margin-bottom:1.75rem">We've been trusted since 2015.</p>
+        <div class="why-pts">
+          <div class="wpt"><div class="wpt-num">✓</div><div class="wpt-text"><h4>No Paperwork</h4><p>We handle all government & DISCOM approvals.</p></div></div>
+          <div class="wpt"><div class="wpt-num">✓</div><div class="wpt-text"><h4>Best Panels Only</h4><p>BIS-certified Tier-1 brands with warranty.</p></div></div>
+          <div class="wpt"><div class="wpt-num">✓</div><div class="wpt-text"><h4>Transparent Pricing</h4><p>No hidden costs. Exact quote with breakdown.</p></div></div>
+          <div class="wpt"><div class="wpt-num">✓</div><div class="wpt-text"><h4>24/7 Support</h4><p>Dedicated WhatsApp support after installation.</p></div></div>
+        </div>
+        <div style="margin-top:1.75rem"><a href="#contact" class="btn btn-navy">Book Free Site Survey →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag">How It Works</div>
+      <h2 class="section-title">5 Simple Steps to Solar Savings</h2>
+      <p class="section-sub">Fast, smooth, stress-free.</p>
+    </div>
+    <div class="proc-layout">
+      <div class="proc-steps reveal">
+        <div class="proc-step">
+          <div class="proc-n">1</div>
+          <div><h4>Free Consultation</h4><p>Call us. Our expert visits your home for free.</p><div class="proc-ptag">Same-day appointment</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">2</div>
+          <div><h4>Custom Quote</h4><p>We design the right system and show exact costs & subsidies.</p><div class="proc-ptag">Within 24 hours</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">3</div>
+          <div><h4>We Handle Approvals</h4><p>All government & DISCOM paperwork done by us.</p><div class="proc-ptag">No office visits needed</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">4</div>
+          <div><h4>Professional Install</h4><p>Fast 2–3 day installation by certified technicians.</p><div class="proc-ptag">Zero disruption</div></div>
+        </div>
+        <div class="proc-step">
+          <div class="proc-n">5</div>
+          <div><h4>Start Saving</h4><p>Subsidy credited to bank. Monitor savings on our app.</p><div class="proc-ptag">Saving from Day 1</div></div>
+        </div>
+      </div>
+      <div class="proc-cta-box reveal">
+        <h3>Ready to Go Solar?</h3>
+        <p>Join 5,000+ families saving big with us.</p>
+        <ul class="checklist">
+          <li><div class="ck-dot">✓</div> Free site survey</li>
+          <li><div class="ck-dot">✓</div> All paperwork handled</li>
+          <li><div class="ck-dot">✓</div> Install in 3 days</li>
+          <li><div class="ck-dot">✓</div> 25-year warranty</li>
+        </ul>
+        <a href="#contact" class="btn btn-sun btn-lg" style="display:flex;justify-content:center">Book Free Consultation</a>
+        <div style="text-align:center;margin-top:0.875rem"><a href="tel:+919999999999" style="color:rgba(255,255,255,0.5);font-size:0.8rem">or call +91 99999 99999</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="tag green-tag">Real Stories</div>
+      <h2 class="section-title" style="color:var(--green)">Customers Love Us</h2>
+      <p class="section-sub">5,000+ families saving money.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"Suryamudra handled everything. I got ₹78,000 subsidy and my bill dropped from ₹4,500 to ₹200/month. Best decision!"</div>
+        <div class="t-author"><div class="t-avatar">RS</div><div><div class="t-name">Rajesh Shinde</div><div class="t-loc">Kolhapur, MH</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"As a farmer, PM-KUSUM changed my life. Now I irrigate for free and save ₹8,000/month on diesel. Highly recommended!"</div>
+        <div class="t-author"><div class="t-avatar">VP</div><div><div class="t-name">Vitthal Patil</div><div class="t-loc">Sangli, MH</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"10 kW system for our factory. Saving ₹1.2 lakh yearly. Fast install, zero hassles. Payback in 3.5 years!"</div>
+        <div class="t-author"><div class="t-avatar">AM</div><div><div class="t-name">Anil More</div><div class="t-loc">Ichalkaranji, MH</div></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="#contact" class="btn btn-ghost-sun btn-lg">Join 5,000+ Happy Customers →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="tag light">Get In Touch</div>
+        <h2 class="section-title white">Get Your Free Quote</h2>
+        <p class="section-sub white">Reach out directly or fill the form. We'll respond within 2 hours.</p>
+        <div class="info-cards">
+          <div class="info-card"><div class="info-ico">📞</div><div><h4>Call / WhatsApp</h4><a href="tel:+919999999999">+91 99999 99999</a></div></div>
+          <div class="info-card"><div class="info-ico">📍</div><div><h4>Office</h4><p>Kolhapur, Maharashtra</p></div></div>
+          <div class="info-card"><div class="info-ico">✉️</div><div><h4>Email</h4><a href="mailto:info@suryamudrasolar.com">info@suryamudrasolar.com</a></div></div>
+          <div class="info-card"><div class="info-ico">🕐</div><div><h4>Hours</h4><p>Mon–Sat: 9 AM–7 PM</p></div></div>
+        </div>
+      </div>
+      <div class="form-panel reveal">
+        <div class="fp-title">Request Free Consultation</div>
+        <div class="fp-sub">No commitment. Just expert advice tailored for you.</div>
+        <div class="fp-row">
+          <div class="fp-grp"><label>Full Name</label><input type="text" id="cf-name" placeholder="Your name"></div>
+          <div class="fp-grp"><label>Phone Number</label><input type="tel" id="cf-phone" placeholder="+91 98765 43210"></div>
+        </div>
+        <div class="fp-row">
+          <div class="fp-grp"><label>City</label><input type="text" id="cf-city" placeholder="Kolhapur"></div>
+          <div class="fp-grp"><label>Type</label>
+            <select id="cf-type">
+              <option>Homeowner</option><option>Farmer</option><option>Business</option><option>Factory</option>
+            </select>
+          </div>
+        </div>
+        <div class="fp-row" style="grid-template-columns:1fr">
+          <div class="fp-grp"><label>Interested In</label>
+            <select id="cf-service">
+              <option>Home Solar</option>
+              <option>Business Solar</option>
+              <option>Farm Pump (PM-KUSUM)</option>
+              <option>Battery Storage</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-sun fp-submit" onclick="submitForm()">Send Request</button>
+        <div class="fp-disc">🔒 100% private. We never share your details.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0.875rem">
+          <div class="logo-icon" style="animation:none;box-shadow:0 0 0 5px rgba(245,166,35,0.15)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#0B2444"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#0B2444" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="logo-text" style="color:#fff">Surya<span>mudra</span> Solar</div>
+        </div>
+        <p>MNRE empanelled solar company serving 5,000+ families across Maharashtra since 2015.</p>
+      </div>
+      <div class="fl-col"><h4>Services</h4><a href="#services">Home Solar</a><a href="#services">Business Solar</a><a href="#services">Farm Pumps</a><a href="#services">Battery Storage</a></div>
+      <div class="fl-col"><h4>Company</h4><a href="#why">Why Us</a><a href="#process">How It Works</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a></div>
+      <div class="fl-col"><h4>Schemes</h4><a href="#schemes">PM Surya Ghar</a><a href="#schemes">MEDA</a><a href="#schemes">PM-KUSUM</a></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Suryamudra Solar. All rights reserved.</p>
+      <div class="f-badges"><span class="fbadge">MNRE Certified</span><span class="fbadge">ISO 9001:2015</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/919999999999?text=Hello%20Suryamudra%20Solar!%20I%20want%20a%20free%20solar%20consultation." class="wa-fab" target="_blank">
+  <div class="wa-tip">Chat on WhatsApp</div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Thank you! We'll call you within 2 hours. ☀️</div>
+
+<script>
+// Hamburger
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobile-menu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+});
+function closeMenu() {
+  ham.classList.remove('open');
+  menu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+// Close mobile menu on outside click
+document.addEventListener('click', e => {
+  if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) closeMenu();
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Navbar shadow on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+});
+
+// Calculator
+function calculate() {
+  const bill = parseFloat(document.getElementById('bill').value) || 0;
+  const cap = parseFloat(document.getElementById('capacity').value) || 0;
+  const type = document.getElementById('ptype').value;
+  if (!bill || !cap || !type) { alert('Please fill in your bill amount, system capacity, and property type to continue.'); return; }
+  const costPerKw = type === 'residential' ? 65000 : 58000;
+  const systemCost = cap * costPerKw;
+  let subsidy = 0;
+  if (type === 'residential') { subsidy = cap <= 2 ? cap * 30000 : 78000; }
+  else if (type === 'agricultural') { subsidy = systemCost * 0.9; }
+  const yearlyGen = cap * 1400;
+  const yearlySave = Math.round(yearlyGen * 8);
+  const netCost = Math.max(systemCost - subsidy, 0);
+  const payback = yearlySave > 0 ? (netCost / yearlySave).toFixed(1) : '—';
+  const longSave = Math.max(yearlySave * 25 - netCost, 0);
+  document.getElementById('res-subsidy').textContent = '₹' + Math.round(subsidy).toLocaleString('en-IN');
+  document.getElementById('res-yearly').textContent = '₹' + yearlySave.toLocaleString('en-IN');
+  document.getElementById('res-cost').textContent = '₹' + Math.round(netCost).toLocaleString('en-IN');
+  document.getElementById('res-payback').textContent = payback + ' yrs';
+  document.getElementById('res-long').textContent = '₹' + Math.round(longSave).toLocaleString('en-IN');
+  const box = document.getElementById('result-box');
+  box.classList.add('show');
+  setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+}
+
+// Contact form submit
+function submitForm() {
+  const name = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and mobile number to continue.'); return; }
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4500);
+  ['cf-name','cf-phone','cf-city','cf-msg'].forEach(id => document.getElementById(id).value = '');
+}
+</script>
+</body>
+</html>
